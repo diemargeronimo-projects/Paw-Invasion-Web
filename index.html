@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Paw Invasion | ONSITE @ Ascension</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&family=Paytone+One&display=swap');
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            color: white;
+            user-select: none;
+            overflow: hidden;
+            touch-action: manipulation;
+        }
+        
+        .title-font { font-family: 'Paytone One', sans-serif; }
+
+        .app-container {
+            height: 100vh;
+            height: 100dvh;
+            width: 100vw;
+            position: relative;
+            background: radial-gradient(circle at top, rgba(56, 189, 248, 0.15) 0%, transparent 50%);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Screen Management */
+        .screen {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            width: 100%;
+            height: 100%;
+            flex-direction: column;
+        }
+        .screen.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .btn-press {
+            transition: transform 0.1s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.1s;
+        }
+        .btn-press:active {
+            transform: scale(0.92);
+        }
+        
+        .answer-btn {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+        .answer-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+        
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float { animation: float 3s ease-in-out infinite; }
+        
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .pop-in { animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+
+        /* Timer Bar */
+        .timer-track { background: rgba(255,255,255,0.1); border-radius: 99px; overflow: hidden; width: 100%; }
+        .timer-fill { height: 100%; background: #38bdf8; transition: width 0.1s linear, background-color 0.3s; }
+        .timer-warning { background: #eab308; }
+        .timer-danger { background: #ef4444; }
+
+        /* Fact Modal */
+        .modal-overlay {
+            position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(5px);
+            display: flex; align-items: center; justify-content: center;
+            z-index: 100; opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+        }
+        .modal-overlay.active { opacity: 1; pointer-events: auto; }
+        .modal-content {
+            transform: scale(0.8); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .modal-overlay.active .modal-content { transform: scale(1); }
+
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- ======================= -->
+        <!-- SCREEN: HOME (SELECT)   -->
+        <!-- ======================= -->
+        <div id="homeScreen" class="screen active items-center justify-center p-4">
+            <div class="text-center z-10 w-full max-w-xl">
+                <div class="mb-4 inline-block animate-float">
+                    <i class="fa-solid fa-paw text-7xl text-yellow-400 drop-shadow-lg"></i>
+                </div>
+                <h1 class="text-4xl md:text-6xl font-black text-white mb-2 tracking-tight drop-shadow-lg title-font">Paw Invasion</h1>
+                <p class="text-xl md:text-2xl text-yellow-300 font-black mb-8 tracking-wide">ONSITE @ Ascension</p>
+                
+                <div class="flex flex-col md:flex-row gap-4 w-full px-4">
+                    <button id="btnHostGame" class="btn-press flex-1 bg-gradient-to-r from-purple-500 to-indigo-600 border-2 border-indigo-400 rounded-2xl p-6 shadow-xl flex flex-col items-center justify-center gap-3">
+                        <i class="fa-solid fa-display text-4xl text-white"></i>
+                        <span class="text-xl font-bold title-font">Host Game</span>
+                        <span class="text-xs text-indigo-200">Show on big screen</span>
+                    </button>
+                    
+                    <button id="btnJoinGame" class="btn-press flex-1 bg-gradient-to-r from-teal-400 to-emerald-500 border-2 border-emerald-300 rounded-2xl p-6 shadow-xl flex flex-col items-center justify-center gap-3">
+                        <i class="fa-solid fa-mobile-screen text-4xl text-white"></i>
+                        <span class="text-xl font-bold title-font">Join Game</span>
+                        <span class="text-xs text-emerald-100">Play on your device</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ======================= -->
+        <!-- SCREEN: HOST LOBBY      -->
+        <!-- ======================= -->
+        <div id="hostLobbyScreen" class="screen p-6 md:p-10">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl title-font text-white"><i class="fa-solid fa-paw text-yellow-400 mr-2"></i> Paw Invasion</h2>
+                <div class="flex gap-4">
+                    <button id="toggleVoiceBtn" class="bg-gray-800/80 hover:bg-gray-700 text-white rounded-full w-12 h-12 flex items-center justify-center transition-colors shadow-lg border border-gray-600 text-xl">
+                        <i id="voiceIcon" class="fa-solid fa-volume-high"></i>
+                    </button>
+                    <button id="hostStartBtn" class="bg-yellow-400 hover:bg-yellow-300 text-yellow-900 font-bold title-font py-2 px-8 rounded-full text-xl shadow-[0_0_15px_rgba(250,204,21,0.5)] transition-all">
+                        START GAME
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row gap-8 h-full">
+                <!-- Pin Info -->
+                <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-8 flex flex-col items-center justify-center text-center w-full md:w-1/3 shadow-2xl relative overflow-hidden">
+                    <h3 class="text-2xl title-font text-white mb-6 z-10">Join the Game!</h3>
+                    
+                    <p class="text-gray-300 font-bold mb-2 uppercase tracking-widest z-10 text-sm">Step 1: Open Another Window</p>
+                    <p class="text-white mb-6 z-10 text-sm font-semibold">Click 'Join Game' in a new preview tab.</p>
+
+                    <p class="text-gray-300 font-bold mb-2 uppercase tracking-widest z-10 text-sm">Step 2: Enter Room Code</p>
+                    <div class="bg-gray-900/60 p-6 rounded-2xl border-2 border-gray-600 mb-4 z-10 w-full shadow-inner">
+                        <p id="hostPinDisplay" class="text-4xl md:text-5xl lg:text-6xl title-font text-yellow-400 drop-shadow-lg tracking-widest">000000</p>
+                    </div>
+                </div>
+
+                <!-- Players Grid -->
+                <div class="bg-gray-900/40 rounded-3xl border border-gray-700 p-6 flex-1 flex flex-col">
+                    <div class="flex justify-between items-center mb-6 border-b border-gray-700 pb-4">
+                        <h3 class="text-2xl title-font text-white">Waiting Room</h3>
+                        <span class="bg-teal-500 text-white text-sm font-bold px-4 py-1 rounded-full"><span id="playerCountDisplay">0</span> Joined</span>
+                    </div>
+                    <div id="playersGrid" class="flex-1 overflow-y-auto grid grid-cols-2 md:grid-cols-4 gap-4 content-start pr-2">
+                        <!-- Player badges injected here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ======================= -->
+        <!-- SCREEN: HOST GAME       -->
+        <!-- ======================= -->
+        <div id="hostGameScreen" class="screen p-6 md:p-10 flex-col relative">
+            <!-- Top Bar -->
+            <div class="flex justify-between items-center mb-6">
+                <span class="bg-gray-800 border border-gray-600 px-6 py-2 rounded-full text-gray-300 font-bold tracking-wide">
+                    Question <span id="hostQuestionCounter">1</span>/10
+                </span>
+                <div class="text-right">
+                    <span class="text-gray-400 font-bold text-sm uppercase mr-2">Answers</span>
+                    <span class="text-3xl title-font text-teal-400"><span id="hostAnswersCount">0</span>/<span id="hostTotalPlayers">0</span></span>
+                </div>
+            </div>
+
+            <!-- Question & Timer -->
+            <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-10 mb-8 shadow-2xl flex-col items-center justify-center text-center relative flex-1 flex">
+                <h2 id="hostQuestionText" class="text-4xl md:text-5xl font-black text-white leading-tight drop-shadow-md z-10 mb-12">
+                    Question text?
+                </h2>
+                <div class="w-full max-w-4xl px-4 absolute bottom-10">
+                    <div class="timer-track h-4 shadow-inner shadow-black/50">
+                        <div id="hostTimerBar" class="timer-fill w-full"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Options Grid (Just for display) -->
+            <div id="hostOptionsGrid" class="grid grid-cols-2 gap-4 w-full h-1/3">
+                <!-- Colored boxes with options -->
+            </div>
+            
+            <!-- FACT MODAL (Host Side) -->
+            <div id="hostFactModal" class="modal-overlay">
+                <div class="modal-content bg-white rounded-3xl p-8 max-w-2xl w-full mx-4 shadow-[0_0_50px_rgba(0,0,0,0.5)] border-4 border-blue-400 text-center relative">
+                    <div id="hostFactIcon" class="bg-blue-100 text-blue-600 p-6 rounded-full mb-4 inline-block text-5xl">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+                    <h2 id="hostFactTitle" class="text-4xl title-font text-gray-800 mb-6">Did You Know?</h2>
+                    <p id="hostFactText" class="text-gray-600 text-2xl mb-8 font-bold leading-relaxed"></p>
+                    
+                    <button id="hostFactNextBtn" class="bg-blue-500 hover:bg-blue-400 text-white text-2xl py-4 px-12 rounded-full font-bold title-font shadow-lg transition-transform active:scale-95">
+                        View Leaderboard <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ======================= -->
+        <!-- SCREEN: HOST LEADERBOARD-->
+        <!-- ======================= -->
+        <div id="hostLeaderboardScreen" class="screen p-6 md:p-10 flex-col items-center">
+            <h2 class="text-5xl title-font text-yellow-400 drop-shadow-lg mb-8 mt-4"><i class="fa-solid fa-trophy mr-4"></i>Leaderboard</h2>
+            
+            <div id="leaderboardList" class="w-full max-w-4xl flex-1 flex flex-col gap-3 overflow-y-auto pr-4 mb-8">
+                <!-- Leaderboard rows injected here -->
+            </div>
+
+            <button id="hostNextBtn" class="bg-blue-500 hover:bg-blue-400 text-white font-bold title-font py-4 px-12 rounded-full text-2xl shadow-xl border-b-4 border-blue-700 btn-press">
+                Next Question <i class="fa-solid fa-arrow-right ml-2"></i>
+            </button>
+        </div>
+
+        <!-- ======================= -->
+        <!-- SCREEN: PLAYER JOIN     -->
+        <!-- ======================= -->
+        <div id="playerJoinScreen" class="screen items-center justify-center p-4">
+            <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-8 w-full max-w-sm text-center shadow-2xl">
+                <i class="fa-solid fa-paw text-5xl text-yellow-400 mb-6 drop-shadow-md"></i>
+                <h2 class="text-2xl title-font text-white mb-6">Join Game</h2>
+                
+                <input type="text" id="playerPinInput" placeholder="Room Code (6 digits)" maxlength="6" pattern="\d*" class="w-full bg-gray-900/50 border-2 border-gray-600 text-white text-center text-2xl font-bold py-4 rounded-xl mb-4 focus:outline-none focus:border-teal-400 transition-colors uppercase tracking-widest placeholder-gray-500">
+                
+                <input type="text" id="playerNameInput" placeholder="Your Nickname" maxlength="15" class="w-full bg-gray-900/50 border-2 border-gray-600 text-white text-center text-xl font-bold py-4 rounded-xl mb-8 focus:outline-none focus:border-teal-400 transition-colors placeholder-gray-500">
+                
+                <button id="btnPlayerSubmitJoin" class="btn-press w-full bg-yellow-400 text-yellow-900 font-bold title-font py-4 rounded-xl text-xl shadow-[0_0_15px_rgba(250,204,21,0.5)]">
+                    ENTER
+                </button>
+                <p id="joinErrorMsg" class="text-red-400 font-bold mt-4 h-6 text-sm"></p>
+            </div>
+        </div>
+
+        <!-- ======================= -->
+        <!-- SCREEN: PLAYER WAITING  -->
+        <!-- ======================= -->
+        <div id="playerWaitingScreen" class="screen items-center justify-center p-4 text-center">
+            <div class="bg-gray-900/50 p-8 rounded-full mb-6 shadow-inner animate-pulse">
+                <i class="fa-solid fa-spinner fa-spin text-5xl text-teal-400"></i>
+            </div>
+            <h2 id="playerWaitingTitle" class="text-3xl title-font text-white mb-2">You're in!</h2>
+            <p id="playerWaitingSub" class="text-xl text-gray-300 font-bold">Look at the big screen.</p>
+            <div class="mt-8 bg-black/30 px-6 py-2 rounded-full inline-block border border-gray-700">
+                <span class="text-gray-400 font-bold text-sm uppercase">Score</span>
+                <span id="playerScoreDisplay" class="ml-2 text-yellow-400 font-bold title-font text-xl">0</span>
+            </div>
+        </div>
+
+        <!-- ======================= -->
+        <!-- SCREEN: PLAYER PLAY     -->
+        <!-- ======================= -->
+        <div id="playerPlayScreen" class="screen p-4 flex-col">
+            <div class="w-full timer-track shadow-inner shadow-black/50 mb-4 h-3">
+                <div id="playerTimerBar" class="timer-fill w-full"></div>
+            </div>
+            <div class="text-center mb-4">
+                <span class="text-sm font-bold text-gray-400 uppercase">Select your answer</span>
+            </div>
+            <div id="playerOptionsGrid" class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-3 w-full pb-4">
+                <!-- 4 Giant colored buttons -->
+            </div>
+        </div>
+
+        <!-- ======================= -->
+        <!-- SCREEN: PLAYER RESULT   -->
+        <!-- ======================= -->
+        <div id="playerResultScreen" class="screen items-center justify-center p-6 text-center">
+            <div id="resultIconBox" class="p-8 rounded-full mb-6 transform transition-transform scale-0 bg-green-500 shadow-[0_0_30px_rgba(34,197,94,0.5)]">
+                <i id="resultIcon" class="fa-solid fa-check text-6xl text-white"></i>
+            </div>
+            <h2 id="resultTitle" class="text-4xl title-font text-white mb-2">Correct!</h2>
+            <p id="resultSub" class="text-2xl text-yellow-400 font-bold title-font mb-8">+100</p>
+            <p class="text-gray-400 font-bold animate-pulse">Look at the screen for trivia...</p>
+        </div>
+
+        <!-- ======================= -->
+        <!-- SCREEN: SETUP ERROR     -->
+        <!-- ======================= -->
+        <div id="setupScreen" class="screen items-center justify-center p-4">
+            <div class="bg-gray-900/90 border-2 border-red-500 rounded-3xl p-8 max-w-lg text-center shadow-2xl pop-in">
+                <i class="fa-solid fa-triangle-exclamation text-6xl text-red-500 mb-6 drop-shadow-md animate-pulse"></i>
+                <h2 class="text-3xl title-font text-white mb-4">Cloud Connection Missing</h2>
+                <p id="setupErrorMessage" class="text-gray-300 mb-6 font-semibold leading-relaxed">
+                    Error loading database.
+                </p>
+                <div class="bg-black/50 p-4 rounded-xl text-left text-sm text-gray-400 font-mono overflow-auto mb-4">
+                    <p class="text-white mb-2">To fix this and play across devices:</p>
+                    <ol class="list-decimal ml-5 mt-2 space-y-2">
+                        <li>Host this file on a web server (Browsers block connections on local <code>file://</code> URLs).</li>
+                        <li>Create a free Firebase project and add your Config to the code.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, updateDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // --- 1. CONFIGURATION & STATE ---
+        // 🚨 TO PLAY ON MULTIPLE DEVICES, FILL IN YOUR FIREBASE CONFIG HERE 🚨
+        const myCustomFirebaseConfig = {
+            apiKey: "AIzaSyCqEtxeAWLDSEx8otY1uNq-v_slwCYArZ4",
+            authDomain: "asset-management-114e3.firebaseapp.com",
+            projectId: "asset-management-114e3",
+            storageBucket: "asset-management-114e3.firebasestorage.app",
+            messagingSenderId: "256405598763",
+            appId: "1:256405598763:web:20291ef7759da8da9cf06e",
+            measurementId: "G-VDH1KN63ZQ"
+        };
+
+        let activeFirebaseConfig = {};
+        let app, auth, db;
+        
+        try {
+            activeFirebaseConfig = typeof __firebase_config !== 'undefined' && Object.keys(JSON.parse(__firebase_config)).length > 0 
+                ? JSON.parse(__firebase_config) 
+                : myCustomFirebaseConfig;
+                
+            if (Object.keys(activeFirebaseConfig).length > 0) {
+                app = initializeApp(activeFirebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+            }
+        } catch (e) {
+            console.error("Firebase Initialization Error:", e);
+        }
+            
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'paw-invasion-live';
+        const gamesBasePath = `artifacts/${appId}/public/data/games`;
+
+        let currentUserId = null;
+        let role = null; // 'host' or 'player'
+        let currentGamePin = null;
+        let unsubscribeGame = null;
+        let gameData = null;
+        let localTimer = null;
+        let hasAnsweredCurrentQuestion = false;
+        let voiceEnabled = true;
+
+        // The 10 easier, famous pet questions with Trivia Facts!
+        const triviaQuestions = [
+            {
+                question: "What kind of dog is Snoopy from the 'Peanuts' comic strip?",
+                options: ["Beagle", "Poodle", "Dalmatian", "Bulldog"],
+                correctAnswer: 0, timeLimit: 15,
+                fact: "Snoopy is a Beagle! His creator, Charles M. Schulz, based him on a childhood dog named Spike."
+            },
+            {
+                question: "In 'The Wizard of Oz', what is the name of Dorothy's little dog?",
+                options: ["Buddy", "Toto", "Max", "Buster"],
+                correctAnswer: 1, timeLimit: 15,
+                fact: "Toto was played by a female Cairn Terrier named Terry, who was paid $125 a week during filming!"
+            },
+            {
+                question: "What color is Clifford, the famous giant dog from the children's books?",
+                options: ["Blue", "Yellow", "Green", "Red"],
+                correctAnswer: 3, timeLimit: 15,
+                fact: "Clifford is a Big Red Dog! He grew to be over 25 feet tall because of his owner Emily Elizabeth's love."
+            },
+            {
+                question: "What type of animal is Hedwig, Harry Potter's faithful pet?",
+                options: ["Cat", "Toad", "Snowy Owl", "Rat"],
+                correctAnswer: 2, timeLimit: 15,
+                fact: "Hedwig was a Snowy Owl. In the movies, she was mostly played by male owls because they are brighter white!"
+            },
+            {
+                question: "What is the name of the famous cat who loves lasagna and hates Mondays?",
+                options: ["Tom", "Garfield", "Sylvester", "Felix"],
+                correctAnswer: 1, timeLimit: 15,
+                fact: "Garfield holds the Guinness World Record for being the most widely syndicated comic strip in the world."
+            },
+            {
+                question: "In the movie '101 Dalmatians', who is the villain trying to steal the puppies?",
+                options: ["Maleficent", "Ursula", "Cruella de Vil", "The Evil Queen"],
+                correctAnswer: 2, timeLimit: 15,
+                fact: "Cruella de Vil's name is a pun on the words 'cruel' and 'devil'!"
+            },
+            {
+                question: "What type of fish is Nemo in the movie 'Finding Nemo'?",
+                options: ["Goldfish", "Clownfish", "Shark", "Guppy"],
+                correctAnswer: 1, timeLimit: 15,
+                fact: "Clownfish make their homes in sea anemones. They are immune to the anemone's toxic stings!"
+            },
+            {
+                question: "Who is Mickey Mouse's loyal pet dog?",
+                options: ["Goofy", "Pluto", "Bolt", "Slinky"],
+                correctAnswer: 1, timeLimit: 15,
+                fact: "Unlike Goofy, who is an anthropomorphic dog (he talks and wears clothes), Pluto acts like a normal pet dog."
+            },
+            {
+                question: "What is the name of Shaggy's best friend and pet in the mystery cartoon series?",
+                options: ["Scrappy-Doo", "Marmaduke", "Scooby-Doo", "Astro"],
+                correctAnswer: 2, timeLimit: 15,
+                fact: "Scooby-Doo is a Great Dane known for his love of 'Scooby Snacks' and his signature catchphrase!"
+            },
+            {
+                question: "In 'SpongeBob SquarePants', what is the name of SpongeBob's pet snail?",
+                options: ["Gary", "Larry", "Jerry", "Terry"],
+                correctAnswer: 0, timeLimit: 15,
+                fact: "Gary the Snail meows like a cat! He is surprisingly intelligent and often pays SpongeBob's bills."
+            }
+        ];
+
+        const btnColors = [
+            { bg: 'bg-red-500', active: 'bg-red-600', border: 'border-red-700' },
+            { bg: 'bg-blue-500', active: 'bg-blue-600', border: 'border-blue-700' },
+            { bg: 'bg-yellow-500', active: 'bg-yellow-600', border: 'border-yellow-700' },
+            { bg: 'bg-green-500', active: 'bg-green-600', border: 'border-green-700' }
+        ];
+
+        // --- 2. UI ELEMENTS ---
+        const screens = document.querySelectorAll('.screen');
+        const btnHostGame = document.getElementById('btnHostGame');
+        const btnJoinGame = document.getElementById('btnJoinGame');
+
+        // Host UI
+        const hostPinDisplay = document.getElementById('hostPinDisplay');
+        const playersGrid = document.getElementById('playersGrid');
+        const playerCountDisplay = document.getElementById('playerCountDisplay');
+        const hostStartBtn = document.getElementById('hostStartBtn');
+        const hostQuestionCounter = document.getElementById('hostQuestionCounter');
+        const hostAnswersCount = document.getElementById('hostAnswersCount');
+        const hostTotalPlayers = document.getElementById('hostTotalPlayers');
+        const hostQuestionText = document.getElementById('hostQuestionText');
+        const hostTimerBar = document.getElementById('hostTimerBar');
+        const hostOptionsGrid = document.getElementById('hostOptionsGrid');
+        const leaderboardList = document.getElementById('leaderboardList');
+        const hostNextBtn = document.getElementById('hostNextBtn');
+        const toggleVoiceBtn = document.getElementById('toggleVoiceBtn');
+        const voiceIcon = document.getElementById('voiceIcon');
+        
+        // Host Modal
+        const hostFactModal = document.getElementById('hostFactModal');
+        const hostFactTitle = document.getElementById('hostFactTitle');
+        const hostFactText = document.getElementById('hostFactText');
+        const hostFactIcon = document.getElementById('hostFactIcon');
+        const hostFactNextBtn = document.getElementById('hostFactNextBtn');
+
+        // Player UI
+        const playerPinInput = document.getElementById('playerPinInput');
+        const playerNameInput = document.getElementById('playerNameInput');
+        const btnPlayerSubmitJoin = document.getElementById('btnPlayerSubmitJoin');
+        const joinErrorMsg = document.getElementById('joinErrorMsg');
+        const playerWaitingTitle = document.getElementById('playerWaitingTitle');
+        const playerWaitingSub = document.getElementById('playerWaitingSub');
+        const playerScoreDisplay = document.getElementById('playerScoreDisplay');
+        const playerTimerBar = document.getElementById('playerTimerBar');
+        const playerOptionsGrid = document.getElementById('playerOptionsGrid');
+        const resultIconBox = document.getElementById('resultIconBox');
+        const resultIcon = document.getElementById('resultIcon');
+        const resultTitle = document.getElementById('resultTitle');
+        const resultSub = document.getElementById('resultSub');
+
+        // Setup Screen
+        const setupErrorMessage = document.getElementById('setupErrorMessage');
+
+        // --- 3. AUTH & NAVIGATION ---
+        async function init() {
+            try {
+                // Check if running directly from a downloaded file without a server
+                if (window.location.protocol === 'file:') {
+                    throw new Error("Security Restriction: Browsers block real-time connections when opening local 'file://' links.");
+                }
+                
+                // Check if the environment provided the database config
+                if (Object.keys(activeFirebaseConfig).length === 0) {
+                    throw new Error("Missing Database Config! You hosted the file on GitHub, but forgot to paste your Firebase details into the 'myCustomFirebaseConfig' variable in the code.");
+                }
+                
+                if (!auth) throw new Error("Firebase failed to initialize. Please check your config syntax.");
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+                currentUserId = auth.currentUser.uid;
+                
+                // Welcome voice automatically after 3 seconds of load (if browser allows)
+                setTimeout(() => {
+                    if (voiceEnabled) speakText("Welcome everyone to the Paw Invasion Onsite event! Let's play!");
+                }, 3000);
+
+                showScreen('homeScreen');
+            } catch (error) {
+                console.error("Auth error:", error);
+                
+                if (setupErrorMessage) {
+                    let msg = error.message;
+                    if (error.code === 'auth/operation-not-allowed') {
+                        msg = "Database Error: You forgot to enable 'Anonymous' sign-in! Go to your Firebase Console -> Authentication -> Sign-in method, and turn on Anonymous.";
+                    }
+                    setupErrorMessage.textContent = msg || "Failed to connect to the server.";
+                    showScreen('setupScreen');
+                } else {
+                    alert("Failed to connect. Please reload.");
+                }
+            }
+        }
+
+        function showScreen(screenId) {
+            screens.forEach(s => s.classList.remove('active'));
+            setTimeout(() => { document.getElementById(screenId).classList.add('active'); }, 50);
+        }
+
+        // --- 4. TEXT TO SPEECH ---
+        const synth = window.speechSynthesis;
+        let voices = [];
+        
+        function populateVoiceList() {
+            voices = synth.getVoices().filter(v => v.lang.startsWith('en'));
+        }
+        populateVoiceList();
+        if (speechSynthesis.onvoiceschanged !== undefined) {
+            speechSynthesis.onvoiceschanged = populateVoiceList;
+        }
+
+        function speakText(text, onComplete) {
+            if (!voiceEnabled || !synth || text === '') {
+                if(onComplete) setTimeout(onComplete, 500); // simulate delay if muted
+                return;
+            }
+            if (synth.speaking) synth.cancel();
+            
+            const utterThis = new SpeechSynthesisUtterance(text);
+            const preferredVoice = voices.find(v => v.name.includes('Google') || v.name.includes('Samantha')) || voices[0];
+            if (preferredVoice) utterThis.voice = preferredVoice;
+            
+            utterThis.pitch = 1.1;
+            utterThis.rate = 1.05;
+            
+            if (onComplete) {
+                utterThis.onend = () => setTimeout(onComplete, 300);
+                utterThis.onerror = () => setTimeout(onComplete, 300);
+            }
+            
+            synth.speak(utterThis);
+        }
+
+        toggleVoiceBtn.addEventListener('click', () => {
+            voiceEnabled = !voiceEnabled;
+            if (voiceEnabled) {
+                voiceIcon.className = "fa-solid fa-volume-high";
+                speakText("Voice enabled");
+            } else {
+                voiceIcon.className = "fa-solid fa-volume-xmark text-red-400";
+                if (synth.speaking) synth.cancel();
+            }
+        });
+
+        // --- 5. HOST LOGIC ---
+        btnHostGame.addEventListener('click', async () => {
+            role = 'host';
+            currentGamePin = Math.floor(100000 + Math.random() * 900000).toString();
+            
+            const gameRef = doc(db, gamesBasePath, currentGamePin);
+            await setDoc(gameRef, {
+                pin: currentGamePin,
+                hostId: currentUserId,
+                state: 'lobby', // lobby, question, fact, leaderboard, end
+                currentQuestionIndex: 0,
+                questionEndTime: 0,
+                players: {} 
+            });
+            
+            hostPinDisplay.textContent = currentGamePin;
+            showScreen('hostLobbyScreen');
+            startHostSync();
+            
+            // First click interaction unlocks audio playback in strict browsers
+            if (voiceEnabled) speakText("Lobby created. Waiting for players.");
+        });
+
+        function startHostSync() {
+            const gameRef = doc(db, gamesBasePath, currentGamePin);
+            unsubscribeGame = onSnapshot(gameRef, (docSnap) => {
+                if (!docSnap.exists()) return;
+                gameData = docSnap.data();
+                const players = Object.values(gameData.players || {});
+                
+                if (gameData.state === 'lobby') {
+                    playerCountDisplay.textContent = players.length;
+                    playersGrid.innerHTML = players.map(p => 
+                        `<div class="bg-gray-800 rounded-xl p-3 text-center border-b-4 border-gray-700 font-bold title-font truncate pop-in">
+                            ${escapeHTML(p.name)}
+                        </div>`
+                    ).join('');
+                }
+                else if (gameData.state === 'question') {
+                    const answeredCount = players.filter(p => p.answered).length;
+                    hostAnswersCount.textContent = answeredCount;
+                    hostTotalPlayers.textContent = players.length;
+                    
+                    if (players.length > 0 && answeredCount === players.length) {
+                        endQuestionEarly();
+                    }
+                }
+            }, (error) => {
+                console.error("Host sync error:", error);
+            });
+        }
+
+        hostStartBtn.addEventListener('click', () => startQuestion(0));
+
+        async function startQuestion(index) {
+            const q = triviaQuestions[index];
+            const timeLimitMs = q.timeLimit * 1000;
+            const endTime = Date.now() + timeLimitMs;
+            
+            const updatePayload = {
+                state: 'question',
+                currentQuestionIndex: index,
+                questionEndTime: endTime
+            };
+            
+            if (gameData && gameData.players) {
+                Object.keys(gameData.players).forEach(uid => {
+                    updatePayload[`players.${uid}.answered`] = false;
+                });
+            }
+
+            const gameRef = doc(db, gamesBasePath, currentGamePin);
+            await updateDoc(gameRef, updatePayload);
+            
+            hostQuestionCounter.textContent = index + 1;
+            hostQuestionText.textContent = q.question;
+            hostAnswersCount.textContent = '0';
+            hostTotalPlayers.textContent = Object.keys(gameData?.players || {}).length;
+            
+            hostOptionsGrid.innerHTML = q.options.map((opt, i) => 
+                `<div class="${btnColors[i].bg} rounded-2xl flex items-center justify-center p-4 border-b-8 ${btnColors[i].border} shadow-lg relative overflow-hidden">
+                    <span class="text-white text-3xl md:text-4xl title-font z-10 text-center drop-shadow-md">${opt}</span>
+                    <i class="fa-solid fa-paw absolute -bottom-6 -right-6 text-7xl text-white/10"></i>
+                </div>`
+            ).join('');
+
+            showScreen('hostGameScreen');
+            startVisualTimer(hostTimerBar, timeLimitMs, endTime, () => {
+                triggerHostFact(); // Times up -> show fact
+            });
+            
+            if (voiceEnabled) speakText(q.question);
+        }
+
+        async function endQuestionEarly() {
+            clearInterval(localTimer);
+            triggerHostFact();
+        }
+
+        // Host showing the fact popup
+        async function triggerHostFact() {
+            const q = triviaQuestions[gameData.currentQuestionIndex];
+            
+            // Sync state so players see "Look at screen"
+            const gameRef = doc(db, gamesBasePath, currentGamePin);
+            await updateDoc(gameRef, { state: 'fact' });
+            
+            // Read Correct Answer Context
+            speakText(`Time's up! The correct answer is ${q.options[q.correctAnswer]}.`, () => {
+                // Show modal AFTER saying correct answer
+                hostFactText.textContent = q.fact;
+                hostFactModal.classList.add('active');
+                speakText(q.fact);
+            });
+        }
+
+        hostFactNextBtn.addEventListener('click', () => {
+            if (synth.speaking) synth.cancel();
+            hostFactModal.classList.remove('active');
+            showLeaderboard();
+        });
+
+        async function showLeaderboard() {
+            const gameRef = doc(db, gamesBasePath, currentGamePin);
+            await updateDoc(gameRef, { state: 'leaderboard' });
+            
+            const players = Object.values(gameData.players || {});
+            players.sort((a, b) => b.score - a.score);
+            
+            leaderboardList.innerHTML = players.map((p, i) => {
+                let badge = i === 0 ? '<i class="fa-solid fa-medal text-yellow-400 text-3xl"></i>' :
+                            i === 1 ? '<i class="fa-solid fa-medal text-gray-300 text-3xl"></i>' :
+                            i === 2 ? '<i class="fa-solid fa-medal text-amber-600 text-3xl"></i>' :
+                            `<span class="text-gray-400 font-bold text-xl">${i+1}</span>`;
+
+                return `
+                <div class="bg-gray-800/80 backdrop-blur-sm rounded-2xl p-4 flex items-center justify-between border-b-4 border-gray-700 shadow-md pop-in" style="animation-delay: ${i*0.1}s">
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 text-center">${badge}</div>
+                        <span class="text-2xl title-font text-white">${escapeHTML(p.name)}</span>
+                    </div>
+                    <span class="text-3xl font-black text-teal-400 tracking-wide">${p.score}</span>
+                </div>`;
+            }).join('');
+            
+            if(players.length === 0) leaderboardList.innerHTML = '<p class="text-gray-400 text-center mt-10">No players connected.</p>';
+
+            if (gameData.currentQuestionIndex >= triviaQuestions.length - 1) {
+                hostNextBtn.innerHTML = '<i class="fa-solid fa-flag-checkered mr-2"></i> Finish Game';
+                hostNextBtn.onclick = () => { location.reload(); };
+            } else {
+                hostNextBtn.onclick = () => startQuestion(gameData.currentQuestionIndex + 1);
+            }
+
+            showScreen('hostLeaderboardScreen');
+        }
+
+        // --- 6. PLAYER LOGIC ---
+        btnJoinGame.addEventListener('click', () => { showScreen('playerJoinScreen'); });
+
+        btnPlayerSubmitJoin.addEventListener('click', async () => {
+            const pin = playerPinInput.value.trim();
+            const name = playerNameInput.value.trim();
+            
+            if (pin.length !== 6 || !name) {
+                joinErrorMsg.textContent = "Enter a valid 6-digit PIN and Name.";
+                return;
+            }
+            
+            joinErrorMsg.textContent = "Connecting...";
+            btnPlayerSubmitJoin.disabled = true;
+
+            const gameRef = doc(db, gamesBasePath, pin);
+            
+            try {
+                await updateDoc(gameRef, {
+                    [`players.${currentUserId}`]: {
+                        name: name,
+                        score: 0,
+                        answered: false
+                    }
+                });
+                
+                role = 'player';
+                currentGamePin = pin;
+                startPlayerSync();
+                showScreen('playerWaitingScreen');
+                
+            } catch (err) {
+                console.error(err);
+                joinErrorMsg.textContent = "Game not found. Check PIN.";
+                btnPlayerSubmitJoin.disabled = false;
+            }
+        });
+
+        function startPlayerSync() {
+            const gameRef = doc(db, gamesBasePath, currentGamePin);
+            unsubscribeGame = onSnapshot(gameRef, (docSnap) => {
+                if (!docSnap.exists()) {
+                    alert("Game closed by host.");
+                    location.reload();
+                    return;
+                }
+                
+                gameData = docSnap.data();
+                const me = gameData.players[currentUserId];
+                if (!me) return;
+                
+                playerScoreDisplay.textContent = me.score;
+                
+                if (gameData.state === 'question') {
+                    if (!me.answered && !hasAnsweredCurrentQuestion) {
+                        buildPlayerQuestionUI();
+                    } else if (!hasAnsweredCurrentQuestion) {
+                         showPlayerResultUI(false, 0, true);
+                    }
+                }
+                else if (gameData.state === 'fact') {
+                     // The host is showing the fact modal
+                     if(hasAnsweredCurrentQuestion) {
+                         // Ensure result screen is showing "Look at screen for trivia..."
+                         document.querySelector('#playerResultScreen p').textContent = "Look at the screen for trivia!";
+                     } else {
+                         // Time ran out and they didn't answer
+                         showPlayerResultUI(false, 0, false);
+                     }
+                }
+                else if (gameData.state === 'leaderboard') {
+                    hasAnsweredCurrentQuestion = false; 
+                    playerWaitingTitle.textContent = "Look up!";
+                    playerWaitingSub.textContent = "Check the Leaderboard";
+                    showScreen('playerWaitingScreen');
+                }
+            }, (err) => console.error(err));
+        }
+
+        function buildPlayerQuestionUI() {
+            const q = triviaQuestions[gameData.currentQuestionIndex];
+            hasAnsweredCurrentQuestion = false;
+            
+            playerOptionsGrid.innerHTML = q.options.map((opt, i) => 
+                `<button data-index="${i}" class="answer-btn btn-press w-full h-32 md:h-48 ${btnColors[i].bg} rounded-3xl border-b-8 ${btnColors[i].border} shadow-xl flex items-center justify-center p-4">
+                    <span class="text-white text-3xl font-black title-font drop-shadow-md text-center leading-tight pointer-events-none">${opt}</span>
+                </button>`
+            ).join('');
+            
+            playerOptionsGrid.querySelectorAll('button').forEach(btn => {
+                btn.addEventListener('click', (e) => submitAnswer(parseInt(e.currentTarget.dataset.index), e.currentTarget));
+            });
+
+            showScreen('playerPlayScreen');
+            
+            const timeLimitMs = q.timeLimit * 1000;
+            startVisualTimer(playerTimerBar, timeLimitMs, gameData.questionEndTime, () => {
+                if(!hasAnsweredCurrentQuestion) submitAnswer(-1, null); 
+            });
+        }
+
+        async function submitAnswer(selectedIndex, btnElement) {
+            if (hasAnsweredCurrentQuestion) return;
+            hasAnsweredCurrentQuestion = true;
+            clearInterval(localTimer);
+            
+            // Disable buttons immediately
+            playerOptionsGrid.querySelectorAll('button').forEach(b => b.disabled = true);
+
+            const q = triviaQuestions[gameData.currentQuestionIndex];
+            const isCorrect = selectedIndex === q.correctAnswer;
+            
+            let pointsEarned = 0;
+            if (isCorrect) {
+                const timeLeft = Math.max(0, gameData.questionEndTime - Date.now());
+                const percentage = timeLeft / (q.timeLimit * 1000);
+                pointsEarned = 100 + Math.floor(percentage * 100); 
+                playSound('correct');
+            } else {
+                if (selectedIndex !== -1) playSound('incorrect');
+            }
+            
+            showPlayerResultUI(isCorrect, pointsEarned, false);
+
+            const gameRef = doc(db, gamesBasePath, currentGamePin);
+            const myScore = gameData.players[currentUserId].score;
+            
+            try {
+                await updateDoc(gameRef, {
+                    [`players.${currentUserId}.score`]: myScore + pointsEarned,
+                    [`players.${currentUserId}.answered`]: true
+                });
+            } catch (err) {
+                console.error("Failed to submit answer:", err);
+            }
+        }
+
+        function showPlayerResultUI(isCorrect, points, wasTooLate) {
+            resultIconBox.classList.remove('scale-0', 'bg-green-500', 'bg-red-500', 'bg-gray-500');
+            resultIconBox.classList.add('pop-in');
+            
+            if (wasTooLate) {
+                resultIconBox.classList.add('bg-gray-500', 'shadow-[0_0_30px_rgba(107,114,128,0.5)]');
+                resultIcon.className = "fa-solid fa-clock text-6xl text-white";
+                resultTitle.textContent = "Too Late!";
+                resultTitle.className = "text-4xl title-font text-gray-300 mb-2";
+                resultSub.classList.add('hidden');
+            }
+            else if (isCorrect) {
+                resultIconBox.classList.add('bg-green-500', 'shadow-[0_0_30px_rgba(34,197,94,0.5)]');
+                resultIcon.className = "fa-solid fa-check text-6xl text-white";
+                resultTitle.textContent = "Correct!";
+                resultTitle.className = "text-4xl title-font text-white mb-2";
+                resultSub.textContent = `+${points}`;
+                resultSub.classList.remove('hidden');
+            } else {
+                resultIconBox.classList.add('bg-red-500', 'shadow-[0_0_30px_rgba(239,68,68,0.5)]');
+                resultIcon.className = "fa-solid fa-xmark text-6xl text-white";
+                resultTitle.textContent = "Incorrect";
+                resultTitle.className = "text-4xl title-font text-gray-300 mb-2";
+                resultSub.classList.add('hidden');
+            }
+            showScreen('playerResultScreen');
+        }
+
+        // --- 7. UTILS ---
+        function startVisualTimer(element, totalDuration, endTime, onComplete) {
+            clearInterval(localTimer);
+            element.style.width = '100%';
+            element.className = 'timer-fill w-full';
+            
+            localTimer = setInterval(() => {
+                const now = Date.now();
+                const remaining = Math.max(0, endTime - now);
+                const percentage = (remaining / totalDuration) * 100;
+                
+                element.style.width = `${percentage}%`;
+                
+                if (percentage <= 30) {
+                    element.classList.add('timer-danger');
+                    element.classList.remove('timer-warning');
+                } else if (percentage <= 60) {
+                    element.classList.add('timer-warning');
+                }
+                
+                if (remaining <= 0) {
+                    clearInterval(localTimer);
+                    if (onComplete) onComplete();
+                }
+            }, 50);
+        }
+
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playSound(type) {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            
+            if (type === 'correct') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(600, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(1200, audioCtx.currentTime + 0.1);
+                gain.gain.setValueAtTime(0.5, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                osc.start(); osc.stop(audioCtx.currentTime + 0.3);
+            } else {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(300, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(150, audioCtx.currentTime + 0.2);
+                gain.gain.setValueAtTime(0.5, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
+                osc.start(); osc.stop(audioCtx.currentTime + 0.4);
+            }
+        }
+
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, tag => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+            }[tag]));
+        }
+
+        // Start App
+        init();
+        
+    </script>
+</body>
+</html>
