@@ -92,6 +92,7 @@
         .modal-overlay.active { opacity: 1; pointer-events: auto; }
         .modal-content {
             transform: scale(0.8); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            max-height: 90vh; overflow-y: auto;
         }
         .modal-overlay.active .modal-content { transform: scale(1); }
 
@@ -103,49 +104,49 @@
         <!-- ======================= -->
         <!-- SCREEN: EVENT WELCOME   -->
         <!-- ======================= -->
-        <div id="welcomeEventScreen" class="screen active p-4 md:p-6 flex-col items-center justify-center overflow-y-auto">
-            <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 md:p-8 w-full max-w-5xl shadow-2xl flex flex-col md:flex-row gap-6 relative overflow-hidden">
+        <div id="welcomeEventScreen" class="screen active p-4 md:p-6 flex-col items-center justify-start md:justify-center overflow-y-auto">
+            <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-5 md:p-8 w-full max-w-5xl shadow-2xl flex flex-col md:flex-row gap-4 md:gap-6 relative overflow-hidden my-auto shrink-0">
                 <i class="fa-solid fa-paw absolute -top-10 -right-10 text-9xl text-white/5 rotate-12"></i>
                 
                 <div class="flex-1 flex flex-col z-10 justify-center">
-                    <h1 class="text-3xl md:text-4xl font-black text-yellow-400 mb-3 tracking-tight drop-shadow-lg title-font leading-tight">
+                    <h1 class="text-2xl sm:text-3xl md:text-4xl font-black text-yellow-400 mb-2 md:mb-3 tracking-tight drop-shadow-lg title-font leading-tight">
                         The pets are taking over Ascension!
                     </h1>
-                    <p class="text-base md:text-lg text-white mb-4 font-semibold leading-snug">
+                    <p class="text-sm sm:text-base md:text-lg text-white mb-3 md:mb-4 font-semibold leading-snug">
                         Join us onsite for Paw Invasion — an afternoon for pets and their humans to hang out, meet new faces, and enjoy the takeover together.
                     </p>
 
                     <!-- Details Row: Arranged horizontally to save vertical space -->
-                    <div class="flex flex-wrap gap-4 md:gap-6 mb-5 text-gray-200 bg-black/20 p-3 rounded-xl border border-white/10 shadow-inner w-full">
-                        <div class="flex items-center gap-2"><i class="fa-solid fa-calendar-day text-teal-400 text-lg"></i> <span class="font-bold text-base">August 28</span></div>
-                        <div class="flex items-center gap-2"><i class="fa-solid fa-clock text-teal-400 text-lg"></i> <span class="font-bold text-base">4 PM onwards</span></div>
-                        <div class="flex items-center gap-2"><i class="fa-solid fa-location-dot text-teal-400 text-lg"></i> <span class="font-bold text-base">Ascension</span></div>
+                    <div class="flex flex-wrap gap-2 md:gap-6 mb-3 md:mb-5 text-gray-200 bg-black/20 p-3 rounded-xl border border-white/10 shadow-inner w-full text-xs sm:text-sm md:text-base">
+                        <div class="flex items-center gap-1 md:gap-2"><i class="fa-solid fa-calendar-day text-teal-400"></i> <span class="font-bold">August 28</span></div>
+                        <div class="flex items-center gap-1 md:gap-2"><i class="fa-solid fa-clock text-teal-400"></i> <span class="font-bold">4 PM onwards</span></div>
+                        <div class="flex items-center gap-1 md:gap-2"><i class="fa-solid fa-location-dot text-teal-400"></i> <span class="font-bold">Ascension</span></div>
                     </div>
 
-                    <h3 class="text-xl title-font text-white mb-3 tracking-wide">TAKEOVER ZONES</h3>
+                    <h3 class="text-lg md:text-xl title-font text-white mb-2 md:mb-3 tracking-wide">TAKEOVER ZONES</h3>
                     <!-- Takeover Zones: Inline text to prevent wrapping and save space -->
-                    <ul class="space-y-2 text-gray-300 font-semibold text-sm md:text-base flex flex-col justify-center h-full">
-                        <li class="flex items-center"><i class="fa-solid fa-paw text-yellow-500 mr-3"></i> <span><strong class="text-white">Mark Your Territory</strong> — Paw Print Canvas</span></li>
-                        <li class="flex items-center"><i class="fa-solid fa-paw text-yellow-500 mr-3"></i> <span><strong class="text-white">Paw It Forward</strong> — Pet Donation Drive</span></li>
-                        <li class="flex items-center"><i class="fa-solid fa-paw text-yellow-500 mr-3"></i> <span><strong class="text-white">Mission: Pawssible</strong> — Pet Scavenger Hunt</span></li>
-                        <li class="flex items-center"><i class="fa-solid fa-paw text-yellow-500 mr-3"></i> <span><strong class="text-white">Zoomie Zone</strong> — Pet Play Area</span></li>
-                        <li class="flex items-center"><i class="fa-solid fa-paw text-yellow-500 mr-3"></i> <span><strong class="text-white">Paw Search</strong> — Ascension Pet Ambassador Search</span></li>
+                    <ul class="space-y-1.5 md:space-y-2 text-gray-300 font-semibold text-xs sm:text-sm md:text-base flex flex-col justify-center h-full">
+                        <li class="flex items-center"><i class="fa-solid fa-paw text-yellow-500 mr-2 md:mr-3 text-xs md:text-base"></i> <span><strong class="text-white">Mark Your Territory</strong> — Paw Print Canvas</span></li>
+                        <li class="flex items-center"><i class="fa-solid fa-paw text-yellow-500 mr-2 md:mr-3 text-xs md:text-base"></i> <span><strong class="text-white">Paw It Forward</strong> — Pet Donation Drive</span></li>
+                        <li class="flex items-center"><i class="fa-solid fa-paw text-yellow-500 mr-2 md:mr-3 text-xs md:text-base"></i> <span><strong class="text-white">Mission: Pawssible</strong> — Pet Scavenger Hunt</span></li>
+                        <li class="flex items-center"><i class="fa-solid fa-paw text-yellow-500 mr-2 md:mr-3 text-xs md:text-base"></i> <span><strong class="text-white">Zoomie Zone</strong> — Pet Play Area</span></li>
+                        <li class="flex items-center"><i class="fa-solid fa-paw text-yellow-500 mr-2 md:mr-3 text-xs md:text-base"></i> <span><strong class="text-white">Paw Search</strong> — Ascension Pet Ambassador Search</span></li>
                     </ul>
                 </div>
 
-                <div class="w-full md:w-1/3 flex flex-col items-center justify-center border-t-2 md:border-t-0 md:border-l-2 border-white/20 pt-6 md:pt-0 md:pl-6 z-10">
-                    <h3 class="text-2xl title-font text-white mb-2">Scan & Play</h3>
-                    <p class="text-center text-gray-300 font-bold mb-4 text-sm">Scan the QR code with your phone to join the fun!</p>
+                <div class="w-full md:w-1/3 flex flex-col items-center justify-center border-t-2 md:border-t-0 md:border-l-2 border-white/20 pt-4 md:pt-0 md:pl-6 z-10 mt-2 md:mt-0">
+                    <h3 class="text-xl md:text-2xl title-font text-white mb-1 md:mb-2">Scan & Play</h3>
+                    <p class="text-center text-gray-300 font-bold mb-3 md:mb-4 text-xs md:text-sm">Scan the QR code with your phone to join the fun!</p>
                     
-                    <div class="bg-white p-3 rounded-2xl shadow-lg mb-2 transition-transform hover:scale-105">
-                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=https%3A%2F%2Fdiemargeronimo-projects.github.io%2FPaw-Invasion-Web%2F&margin=1" alt="QR Code" class="w-40 h-40 md:w-48 md:h-48">
+                    <div class="bg-white p-2 md:p-3 rounded-xl md:rounded-2xl shadow-lg mb-2 transition-transform hover:scale-105">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=https%3A%2F%2Fdiemargeronimo-projects.github.io%2FPaw-Invasion-Web%2F&margin=1" alt="QR Code" class="w-28 h-28 sm:w-32 sm:h-32 md:w-48 md:h-48">
                     </div>
                     
-                    <a href="https://diemargeronimo-projects.github.io/Paw-Invasion-Web/" target="_blank" class="text-teal-300 hover:text-teal-400 font-bold text-sm mb-6 underline break-all text-center">
+                    <a href="https://diemargeronimo-projects.github.io/Paw-Invasion-Web/" target="_blank" class="text-teal-300 hover:text-teal-400 font-bold text-xs md:text-sm mb-4 md:mb-6 underline break-all text-center">
                         Or click here to join
                     </a>
                     
-                    <button id="btnProceedToGame" class="btn-press w-full bg-gradient-to-r from-teal-400 to-emerald-500 text-white font-black title-font py-3 px-6 rounded-2xl text-lg shadow-[0_0_20px_rgba(45,212,191,0.5)] flex items-center justify-center gap-3 mt-auto">
+                    <button id="btnProceedToGame" class="btn-press w-full bg-gradient-to-r from-teal-400 to-emerald-500 text-white font-black title-font py-2 md:py-3 px-4 md:px-6 rounded-xl md:rounded-2xl text-base md:text-lg shadow-[0_0_20px_rgba(45,212,191,0.5)] flex items-center justify-center gap-2 md:gap-3 mt-auto">
                         Play Trivia Game <i class="fa-solid fa-arrow-right"></i>
                     </button>
                 </div>
@@ -158,21 +159,21 @@
         <div id="homeScreen" class="screen items-center justify-center p-4">
             <div class="text-center z-10 w-full max-w-xl">
                 <div class="mb-4 inline-block animate-float">
-                    <i class="fa-solid fa-paw text-7xl text-yellow-400 drop-shadow-lg"></i>
+                    <i class="fa-solid fa-paw text-6xl md:text-7xl text-yellow-400 drop-shadow-lg"></i>
                 </div>
-                <h1 class="text-4xl md:text-6xl font-black text-white mb-2 tracking-tight drop-shadow-lg title-font">Paw Invasion</h1>
-                <p class="text-xl md:text-2xl text-yellow-300 font-black mb-8 tracking-wide">ONSITE @ Ascension</p>
+                <h1 class="text-4xl sm:text-5xl md:text-6xl font-black text-white mb-2 tracking-tight drop-shadow-lg title-font">Paw Invasion</h1>
+                <p class="text-lg sm:text-xl md:text-2xl text-yellow-300 font-black mb-8 tracking-wide">ONSITE @ Ascension</p>
                 
-                <div class="flex flex-col md:flex-row gap-4 w-full px-4">
-                    <button id="btnHostGame" class="btn-press flex-1 bg-gradient-to-r from-purple-500 to-indigo-600 border-2 border-indigo-400 rounded-2xl p-6 shadow-xl flex flex-col items-center justify-center gap-3">
-                        <i class="fa-solid fa-display text-4xl text-white"></i>
-                        <span class="text-xl font-bold title-font">Host Game</span>
+                <div class="flex flex-col sm:flex-row gap-4 w-full px-2 sm:px-4">
+                    <button id="btnHostGame" class="btn-press flex-1 bg-gradient-to-r from-purple-500 to-indigo-600 border-2 border-indigo-400 rounded-2xl p-4 md:p-6 shadow-xl flex flex-col items-center justify-center gap-2 md:gap-3">
+                        <i class="fa-solid fa-display text-3xl md:text-4xl text-white"></i>
+                        <span class="text-lg md:text-xl font-bold title-font">Host Game</span>
                         <span class="text-xs text-indigo-200">Show on big screen</span>
                     </button>
                     
-                    <button id="btnJoinGame" class="btn-press flex-1 bg-gradient-to-r from-teal-400 to-emerald-500 border-2 border-emerald-300 rounded-2xl p-6 shadow-xl flex flex-col items-center justify-center gap-3">
-                        <i class="fa-solid fa-mobile-screen text-4xl text-white"></i>
-                        <span class="text-xl font-bold title-font">Join Game</span>
+                    <button id="btnJoinGame" class="btn-press flex-1 bg-gradient-to-r from-teal-400 to-emerald-500 border-2 border-emerald-300 rounded-2xl p-4 md:p-6 shadow-xl flex flex-col items-center justify-center gap-2 md:gap-3">
+                        <i class="fa-solid fa-mobile-screen text-3xl md:text-4xl text-white"></i>
+                        <span class="text-lg md:text-xl font-bold title-font">Join Game</span>
                         <span class="text-xs text-emerald-100">Play on your device</span>
                     </button>
                 </div>
@@ -182,40 +183,40 @@
         <!-- ======================= -->
         <!-- SCREEN: HOST LOBBY      -->
         <!-- ======================= -->
-        <div id="hostLobbyScreen" class="screen p-6 md:p-10">
-            <div class="flex justify-between items-center mb-8">
-                <h2 class="text-3xl title-font text-white"><i class="fa-solid fa-paw text-yellow-400 mr-2"></i> Paw Invasion</h2>
-                <div class="flex gap-4">
-                    <button id="toggleVoiceBtn" class="bg-gray-800/80 hover:bg-gray-700 text-white rounded-full w-12 h-12 flex items-center justify-center transition-colors shadow-lg border border-gray-600 text-xl">
+        <div id="hostLobbyScreen" class="screen p-4 md:p-10">
+            <div class="flex justify-between items-center mb-6 md:mb-8">
+                <h2 class="text-xl md:text-3xl title-font text-white"><i class="fa-solid fa-paw text-yellow-400 mr-2"></i> Paw Invasion</h2>
+                <div class="flex gap-2 md:gap-4">
+                    <button id="toggleVoiceBtn" class="bg-gray-800/80 hover:bg-gray-700 text-white rounded-full w-10 h-10 md:w-12 md:h-12 flex items-center justify-center transition-colors shadow-lg border border-gray-600 text-lg md:text-xl">
                         <i id="voiceIcon" class="fa-solid fa-volume-high"></i>
                     </button>
-                    <button id="hostStartBtn" class="bg-yellow-400 hover:bg-yellow-300 text-yellow-900 font-bold title-font py-2 px-8 rounded-full text-xl shadow-[0_0_15px_rgba(250,204,21,0.5)] transition-all">
+                    <button id="hostStartBtn" class="bg-yellow-400 hover:bg-yellow-300 text-yellow-900 font-bold title-font py-2 px-4 md:px-8 rounded-full text-sm md:text-xl shadow-[0_0_15px_rgba(250,204,21,0.5)] transition-all">
                         START GAME
                     </button>
                 </div>
             </div>
 
-            <div class="flex flex-col md:flex-row gap-8 h-full">
+            <div class="flex flex-col md:flex-row gap-4 md:gap-8 h-full">
                 <!-- Pin Info -->
-                <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-8 flex flex-col items-center justify-center text-center w-full md:w-1/3 shadow-2xl relative overflow-hidden">
-                    <h3 class="text-2xl title-font text-white mb-6 z-10">Join the Game!</h3>
+                <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 md:p-8 flex flex-col items-center justify-center text-center w-full md:w-1/3 shadow-2xl relative overflow-hidden shrink-0">
+                    <h3 class="text-xl md:text-2xl title-font text-white mb-4 md:mb-6 z-10">Join the Game!</h3>
                     
-                    <p class="text-gray-300 font-bold mb-2 uppercase tracking-widest z-10 text-sm">Step 1: Open Another Window</p>
-                    <p class="text-white mb-6 z-10 text-sm font-semibold">Click 'Join Game' in a new preview tab.</p>
+                    <p class="text-gray-300 font-bold mb-1 md:mb-2 uppercase tracking-widest z-10 text-xs md:text-sm">Step 1: Open Phone</p>
+                    <p class="text-white mb-4 md:mb-6 z-10 text-xs md:text-sm font-semibold">Click 'Join Game' on your device.</p>
 
-                    <p class="text-gray-300 font-bold mb-2 uppercase tracking-widest z-10 text-sm">Step 2: Enter Room Code</p>
-                    <div class="bg-gray-900/60 p-6 rounded-2xl border-2 border-gray-600 mb-4 z-10 w-full shadow-inner">
-                        <p id="hostPinDisplay" class="text-4xl md:text-5xl lg:text-6xl title-font text-yellow-400 drop-shadow-lg tracking-widest">000000</p>
+                    <p class="text-gray-300 font-bold mb-1 md:mb-2 uppercase tracking-widest z-10 text-xs md:text-sm">Step 2: Enter Room Code</p>
+                    <div class="bg-gray-900/60 p-4 md:p-6 rounded-2xl border-2 border-gray-600 mb-2 md:mb-4 z-10 w-full shadow-inner">
+                        <p id="hostPinDisplay" class="text-4xl sm:text-5xl lg:text-6xl title-font text-yellow-400 drop-shadow-lg tracking-widest">000000</p>
                     </div>
                 </div>
 
                 <!-- Players Grid -->
-                <div class="bg-gray-900/40 rounded-3xl border border-gray-700 p-6 flex-1 flex flex-col">
-                    <div class="flex justify-between items-center mb-6 border-b border-gray-700 pb-4">
-                        <h3 class="text-2xl title-font text-white">Waiting Room</h3>
-                        <span class="bg-teal-500 text-white text-sm font-bold px-4 py-1 rounded-full"><span id="playerCountDisplay">0</span> Joined</span>
+                <div class="bg-gray-900/40 rounded-3xl border border-gray-700 p-4 md:p-6 flex-1 flex flex-col min-h-[200px]">
+                    <div class="flex justify-between items-center mb-4 md:mb-6 border-b border-gray-700 pb-3 md:pb-4">
+                        <h3 class="text-lg md:text-2xl title-font text-white">Waiting Room</h3>
+                        <span class="bg-teal-500 text-white text-xs md:text-sm font-bold px-3 py-1 rounded-full"><span id="playerCountDisplay">0</span> Joined</span>
                     </div>
-                    <div id="playersGrid" class="flex-1 overflow-y-auto grid grid-cols-2 md:grid-cols-4 gap-4 content-start pr-2">
+                    <div id="playersGrid" class="flex-1 overflow-y-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 content-start pr-2">
                         <!-- Player badges injected here -->
                     </div>
                 </div>
@@ -256,14 +257,14 @@
             
             <!-- FACT MODAL (Host Side) -->
             <div id="hostFactModal" class="modal-overlay">
-                <div class="modal-content bg-white rounded-3xl p-8 max-w-2xl w-full mx-4 shadow-[0_0_50px_rgba(0,0,0,0.5)] border-4 border-blue-400 text-center relative">
-                    <div id="hostFactIcon" class="bg-blue-100 text-blue-600 p-6 rounded-full mb-4 inline-block text-5xl">
+                <div class="modal-content bg-white rounded-3xl p-6 md:p-8 max-w-2xl w-full mx-4 shadow-[0_0_50px_rgba(0,0,0,0.5)] border-4 border-blue-400 text-center relative">
+                    <div id="hostFactIcon" class="bg-blue-100 text-blue-600 p-4 md:p-6 rounded-full mb-3 md:mb-4 inline-block text-3xl md:text-5xl">
                         <i class="fa-solid fa-lightbulb"></i>
                     </div>
-                    <h2 id="hostFactTitle" class="text-4xl title-font text-gray-800 mb-6">Did You Know?</h2>
-                    <p id="hostFactText" class="text-gray-600 text-2xl mb-8 font-bold leading-relaxed"></p>
+                    <h2 id="hostFactTitle" class="text-2xl md:text-4xl title-font text-gray-800 mb-4 md:mb-6">Did You Know?</h2>
+                    <p id="hostFactText" class="text-gray-600 text-lg md:text-2xl mb-6 md:mb-8 font-bold leading-relaxed"></p>
                     
-                    <button id="hostFactNextBtn" class="bg-blue-500 hover:bg-blue-400 text-white text-2xl py-4 px-12 rounded-full font-bold title-font shadow-lg transition-transform active:scale-95">
+                    <button id="hostFactNextBtn" class="bg-blue-500 hover:bg-blue-400 text-white text-lg md:text-2xl py-3 md:py-4 px-8 md:px-12 rounded-full font-bold title-font shadow-lg transition-transform active:scale-95">
                         View Leaderboard <i class="fa-solid fa-arrow-right ml-2"></i>
                     </button>
                 </div>
@@ -289,15 +290,15 @@
         <!-- SCREEN: PLAYER JOIN     -->
         <!-- ======================= -->
         <div id="playerJoinScreen" class="screen items-center justify-center p-4">
-            <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-8 w-full max-w-sm text-center shadow-2xl">
-                <i class="fa-solid fa-paw text-5xl text-yellow-400 mb-6 drop-shadow-md"></i>
-                <h2 class="text-2xl title-font text-white mb-6">Join Game</h2>
+            <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 md:p-8 w-full max-w-sm text-center shadow-2xl">
+                <i class="fa-solid fa-paw text-4xl md:text-5xl text-yellow-400 mb-4 md:mb-6 drop-shadow-md"></i>
+                <h2 class="text-xl md:text-2xl title-font text-white mb-4 md:mb-6">Join Game</h2>
                 
-                <input type="text" id="playerPinInput" placeholder="Room Code (6 digits)" maxlength="6" pattern="\d*" class="w-full bg-gray-900/50 border-2 border-gray-600 text-white text-center text-2xl font-bold py-4 rounded-xl mb-4 focus:outline-none focus:border-teal-400 transition-colors uppercase tracking-widest placeholder-gray-500">
+                <input type="text" id="playerPinInput" placeholder="Room Code (6 digits)" maxlength="6" pattern="\d*" class="w-full bg-gray-900/50 border-2 border-gray-600 text-white text-center text-xl md:text-2xl font-bold py-3 md:py-4 rounded-xl mb-3 md:mb-4 focus:outline-none focus:border-teal-400 transition-colors uppercase tracking-widest placeholder-gray-500">
                 
-                <input type="text" id="playerNameInput" placeholder="Your Nickname" maxlength="15" class="w-full bg-gray-900/50 border-2 border-gray-600 text-white text-center text-xl font-bold py-4 rounded-xl mb-8 focus:outline-none focus:border-teal-400 transition-colors placeholder-gray-500">
+                <input type="text" id="playerNameInput" placeholder="Your Nickname" maxlength="15" class="w-full bg-gray-900/50 border-2 border-gray-600 text-white text-center text-lg md:text-xl font-bold py-3 md:py-4 rounded-xl mb-6 md:mb-8 focus:outline-none focus:border-teal-400 transition-colors placeholder-gray-500">
                 
-                <button id="btnPlayerSubmitJoin" class="btn-press w-full bg-yellow-400 text-yellow-900 font-bold title-font py-4 rounded-xl text-xl shadow-[0_0_15px_rgba(250,204,21,0.5)]">
+                <button id="btnPlayerSubmitJoin" class="btn-press w-full bg-yellow-400 text-yellow-900 font-bold title-font py-3 md:py-4 rounded-xl text-lg md:text-xl shadow-[0_0_15px_rgba(250,204,21,0.5)]">
                     ENTER
                 </button>
                 <p id="joinErrorMsg" class="text-red-400 font-bold mt-4 h-6 text-sm"></p>
@@ -308,14 +309,14 @@
         <!-- SCREEN: PLAYER WAITING  -->
         <!-- ======================= -->
         <div id="playerWaitingScreen" class="screen items-center justify-center p-4 text-center">
-            <div class="bg-gray-900/50 p-8 rounded-full mb-6 shadow-inner animate-pulse">
-                <i class="fa-solid fa-spinner fa-spin text-5xl text-teal-400"></i>
+            <div class="bg-gray-900/50 p-6 md:p-8 rounded-full mb-4 md:mb-6 shadow-inner animate-pulse">
+                <i class="fa-solid fa-spinner fa-spin text-4xl md:text-5xl text-teal-400"></i>
             </div>
-            <h2 id="playerWaitingTitle" class="text-3xl title-font text-white mb-2">You're in!</h2>
-            <p id="playerWaitingSub" class="text-xl text-gray-300 font-bold">Look at the big screen.</p>
-            <div class="mt-8 bg-black/30 px-6 py-2 rounded-full inline-block border border-gray-700">
-                <span class="text-gray-400 font-bold text-sm uppercase">Score</span>
-                <span id="playerScoreDisplay" class="ml-2 text-yellow-400 font-bold title-font text-xl">0</span>
+            <h2 id="playerWaitingTitle" class="text-2xl md:text-3xl title-font text-white mb-2">You're in!</h2>
+            <p id="playerWaitingSub" class="text-lg md:text-xl text-gray-300 font-bold">Look at the big screen.</p>
+            <div class="mt-6 md:mt-8 bg-black/30 px-4 md:px-6 py-2 rounded-full inline-block border border-gray-700">
+                <span class="text-gray-400 font-bold text-xs md:text-sm uppercase">Score</span>
+                <span id="playerScoreDisplay" class="ml-2 text-yellow-400 font-bold title-font text-lg md:text-xl">0</span>
             </div>
         </div>
 
@@ -323,13 +324,13 @@
         <!-- SCREEN: PLAYER PLAY     -->
         <!-- ======================= -->
         <div id="playerPlayScreen" class="screen p-4 flex-col">
-            <div class="w-full timer-track shadow-inner shadow-black/50 mb-4 h-3">
+            <div class="w-full timer-track shadow-inner shadow-black/50 mb-3 h-3">
                 <div id="playerTimerBar" class="timer-fill w-full"></div>
             </div>
-            <div class="text-center mb-4">
-                <span class="text-sm font-bold text-gray-400 uppercase">Select your answer</span>
+            <div class="text-center mb-3">
+                <span class="text-xs md:text-sm font-bold text-gray-400 uppercase">Select your answer</span>
             </div>
-            <div id="playerOptionsGrid" class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-3 w-full pb-4">
+            <div id="playerOptionsGrid" class="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-3 w-full pb-2">
                 <!-- 4 Giant colored buttons -->
             </div>
         </div>
@@ -338,12 +339,12 @@
         <!-- SCREEN: PLAYER RESULT   -->
         <!-- ======================= -->
         <div id="playerResultScreen" class="screen items-center justify-center p-6 text-center">
-            <div id="resultIconBox" class="p-8 rounded-full mb-6 transform transition-transform scale-0 bg-green-500 shadow-[0_0_30px_rgba(34,197,94,0.5)]">
-                <i id="resultIcon" class="fa-solid fa-check text-6xl text-white"></i>
+            <div id="resultIconBox" class="p-6 md:p-8 rounded-full mb-4 md:mb-6 transform transition-transform scale-0 bg-green-500 shadow-[0_0_30px_rgba(34,197,94,0.5)]">
+                <i id="resultIcon" class="fa-solid fa-check text-5xl md:text-6xl text-white"></i>
             </div>
-            <h2 id="resultTitle" class="text-4xl title-font text-white mb-2">Correct!</h2>
-            <p id="resultSub" class="text-2xl text-yellow-400 font-bold title-font mb-8">+100</p>
-            <p class="text-gray-400 font-bold animate-pulse">Look at the screen for trivia...</p>
+            <h2 id="resultTitle" class="text-3xl md:text-4xl title-font text-white mb-2">Correct!</h2>
+            <p id="resultSub" class="text-xl md:text-2xl text-yellow-400 font-bold title-font mb-6 md:mb-8">+100</p>
+            <p class="text-gray-400 font-bold animate-pulse text-sm md:text-base">Look at the screen for trivia...</p>
         </div>
 
         <!-- ======================= -->
@@ -869,8 +870,8 @@
             hasAnsweredCurrentQuestion = false;
             
             playerOptionsGrid.innerHTML = q.options.map((opt, i) => 
-                `<button data-index="${i}" class="answer-btn btn-press w-full h-32 md:h-48 ${btnColors[i].bg} rounded-3xl border-b-8 ${btnColors[i].border} shadow-xl flex items-center justify-center p-4">
-                    <span class="text-white text-3xl font-black title-font drop-shadow-md text-center leading-tight pointer-events-none">${opt}</span>
+                `<button data-index="${i}" class="answer-btn btn-press w-full h-24 sm:h-32 md:h-48 ${btnColors[i].bg} rounded-2xl md:rounded-3xl border-b-4 md:border-b-8 ${btnColors[i].border} shadow-xl flex items-center justify-center p-3 md:p-4">
+                    <span class="text-white text-xl sm:text-2xl md:text-3xl font-black title-font drop-shadow-md text-center leading-tight pointer-events-none">${opt}</span>
                 </button>`
             ).join('');
             
