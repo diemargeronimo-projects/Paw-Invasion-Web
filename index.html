@@ -101,9 +101,61 @@
     <div class="app-container">
         
         <!-- ======================= -->
+        <!-- SCREEN: EVENT WELCOME   -->
+        <!-- ======================= -->
+        <div id="welcomeEventScreen" class="screen active p-4 md:p-6 flex-col items-center justify-center overflow-y-auto">
+            <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 md:p-8 w-full max-w-5xl shadow-2xl flex flex-col md:flex-row gap-6 relative overflow-hidden">
+                <i class="fa-solid fa-paw absolute -top-10 -right-10 text-9xl text-white/5 rotate-12"></i>
+                
+                <div class="flex-1 flex flex-col z-10 justify-center">
+                    <h1 class="text-3xl md:text-4xl font-black text-yellow-400 mb-3 tracking-tight drop-shadow-lg title-font leading-tight">
+                        The pets are taking over Ascension!
+                    </h1>
+                    <p class="text-base md:text-lg text-white mb-4 font-semibold leading-snug">
+                        Join us onsite for Paw Invasion — an afternoon for pets and their humans to hang out, meet new faces, and enjoy the takeover together.
+                    </p>
+
+                    <!-- Details Row: Arranged horizontally to save vertical space -->
+                    <div class="flex flex-wrap gap-4 md:gap-6 mb-5 text-gray-200 bg-black/20 p-3 rounded-xl border border-white/10 shadow-inner w-full">
+                        <div class="flex items-center gap-2"><i class="fa-solid fa-calendar-day text-teal-400 text-lg"></i> <span class="font-bold text-base">August 28</span></div>
+                        <div class="flex items-center gap-2"><i class="fa-solid fa-clock text-teal-400 text-lg"></i> <span class="font-bold text-base">4 PM onwards</span></div>
+                        <div class="flex items-center gap-2"><i class="fa-solid fa-location-dot text-teal-400 text-lg"></i> <span class="font-bold text-base">Ascension</span></div>
+                    </div>
+
+                    <h3 class="text-xl title-font text-white mb-3 tracking-wide">TAKEOVER ZONES</h3>
+                    <!-- Takeover Zones: Inline text to prevent wrapping and save space -->
+                    <ul class="space-y-2 text-gray-300 font-semibold text-sm md:text-base flex flex-col justify-center h-full">
+                        <li class="flex items-center"><i class="fa-solid fa-paw text-yellow-500 mr-3"></i> <span><strong class="text-white">Mark Your Territory</strong> — Paw Print Canvas</span></li>
+                        <li class="flex items-center"><i class="fa-solid fa-paw text-yellow-500 mr-3"></i> <span><strong class="text-white">Paw It Forward</strong> — Pet Donation Drive</span></li>
+                        <li class="flex items-center"><i class="fa-solid fa-paw text-yellow-500 mr-3"></i> <span><strong class="text-white">Mission: Pawssible</strong> — Pet Scavenger Hunt</span></li>
+                        <li class="flex items-center"><i class="fa-solid fa-paw text-yellow-500 mr-3"></i> <span><strong class="text-white">Zoomie Zone</strong> — Pet Play Area</span></li>
+                        <li class="flex items-center"><i class="fa-solid fa-paw text-yellow-500 mr-3"></i> <span><strong class="text-white">Paw Search</strong> — Ascension Pet Ambassador Search</span></li>
+                    </ul>
+                </div>
+
+                <div class="w-full md:w-1/3 flex flex-col items-center justify-center border-t-2 md:border-t-0 md:border-l-2 border-white/20 pt-6 md:pt-0 md:pl-6 z-10">
+                    <h3 class="text-2xl title-font text-white mb-2">Scan & Play</h3>
+                    <p class="text-center text-gray-300 font-bold mb-4 text-sm">Scan the QR code with your phone to join the fun!</p>
+                    
+                    <div class="bg-white p-3 rounded-2xl shadow-lg mb-2 transition-transform hover:scale-105">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=https%3A%2F%2Fdiemargeronimo-projects.github.io%2FPaw-Invasion-Web%2F&margin=1" alt="QR Code" class="w-40 h-40 md:w-48 md:h-48">
+                    </div>
+                    
+                    <a href="https://diemargeronimo-projects.github.io/Paw-Invasion-Web/" target="_blank" class="text-teal-300 hover:text-teal-400 font-bold text-sm mb-6 underline break-all text-center">
+                        Or click here to join
+                    </a>
+                    
+                    <button id="btnProceedToGame" class="btn-press w-full bg-gradient-to-r from-teal-400 to-emerald-500 text-white font-black title-font py-3 px-6 rounded-2xl text-lg shadow-[0_0_20px_rgba(45,212,191,0.5)] flex items-center justify-center gap-3 mt-auto">
+                        Play Trivia Game <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ======================= -->
         <!-- SCREEN: HOME (SELECT)   -->
         <!-- ======================= -->
-        <div id="homeScreen" class="screen active items-center justify-center p-4">
+        <div id="homeScreen" class="screen items-center justify-center p-4">
             <div class="text-center z-10 w-full max-w-xl">
                 <div class="mb-4 inline-block animate-float">
                     <i class="fa-solid fa-paw text-7xl text-yellow-400 drop-shadow-lg"></i>
@@ -435,6 +487,7 @@
 
         // --- 2. UI ELEMENTS ---
         const screens = document.querySelectorAll('.screen');
+        const btnProceedToGame = document.getElementById('btnProceedToGame');
         const btnHostGame = document.getElementById('btnHostGame');
         const btnJoinGame = document.getElementById('btnJoinGame');
 
@@ -500,13 +553,8 @@
                     await signInAnonymously(auth);
                 }
                 currentUserId = auth.currentUser.uid;
-                
-                // Welcome voice automatically after 3 seconds of load (if browser allows)
-                setTimeout(() => {
-                    if (voiceEnabled) speakText("Welcome everyone to the Paw Invasion Onsite event! Let's play!");
-                }, 3000);
 
-                showScreen('homeScreen');
+                showScreen('welcomeEventScreen');
             } catch (error) {
                 console.error("Auth error:", error);
                 
@@ -561,6 +609,13 @@
             
             synth.speak(utterThis);
         }
+
+        btnProceedToGame.addEventListener('click', () => {
+            if (voiceEnabled) {
+                speakText("The pets are taking over Ascension! Welcome to the Paw Invasion Onsite event!");
+            }
+            showScreen('homeScreen');
+        });
 
         toggleVoiceBtn.addEventListener('click', () => {
             voiceEnabled = !voiceEnabled;
